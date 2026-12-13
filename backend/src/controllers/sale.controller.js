@@ -9,6 +9,7 @@ const createSale = async (req, res) => {
   quantity,
   customer_id
 } = req.body;
+    console.log(req.body);
     const batchResult = await pool.query(
       `
       SELECT
@@ -32,9 +33,9 @@ const createSale = async (req, res) => {
     const batch = batchResult.rows[0];
 
     if (batch.quantity < quantity) {
-      return res.status(400).json({
-        message: 'Not enough stock'
-      });
+    return res.status(400).json({
+    message: `Not enough stock available. Only ${batch.quantity} remaining.`
+    });
     }
 
     const totalAmount =
